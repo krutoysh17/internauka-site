@@ -5,6 +5,10 @@ import "./styles.css";
 function App() {
   const [isOpen, setIsOpen] = useState(false);
 
+  const stopLink = (event) => {
+    event.preventDefault();
+  };
+
   return (
     <div className="page">
       <header className="top-header">
@@ -20,12 +24,15 @@ function App() {
               </p>
             </div>
 
-            <button className="more-btn">Подробнее</button>
+            <button className="more-btn" type="button">
+              Подробнее
+            </button>
           </div>
 
           <div className="contacts">
             <p>✉ mail1083903@internauka.org</p>
-            <p>▯ 8 (800) 351-29-59</p>
+            <p>8 (800) 351-29-59</p>
+
             <div className="messengers">
               <span>Напишите нам:</span>
               <b className="purple">●</b>
@@ -38,14 +45,31 @@ function App() {
 
       <nav className="main-nav">
         <div className="container nav-content">
-          <a href="#">Информация для авторов ▾</a>
-          <a href="#">Научные журналы ▾</a>
-          <a href="#">Студенческий журнал ▾</a>
-          <a href="#">Научные конференции ▾</a>
-          <a href="#">Публикации ВАК ▾</a>
-          <a href="#">Публикации РИНЦ ▾</a>
-          <a href="#">Публикации ЕГПНИ</a>
-          <button className="search">⌕</button>
+          <a href="/" onClick={stopLink}>
+            Информация для авторов ▾
+          </a>
+          <a href="/" onClick={stopLink}>
+            Научные журналы ▾
+          </a>
+          <a href="/" onClick={stopLink}>
+            Студенческий журнал ▾
+          </a>
+          <a href="/" onClick={stopLink}>
+            Научные конференции ▾
+          </a>
+          <a href="/" onClick={stopLink}>
+            Публикации ВАК ▾
+          </a>
+          <a href="/" onClick={stopLink}>
+            Публикации РИНЦ ▾
+          </a>
+          <a href="/" onClick={stopLink}>
+            Публикации ЕГПНИ
+          </a>
+
+          <button className="search" type="button">
+            ⌕
+          </button>
         </div>
       </nav>
 
@@ -71,7 +95,11 @@ function App() {
             <b>Научный руководитель:</b> Билалова Алиса Ильдаровна
           </p>
 
-          <button className="data-btn" onClick={() => setIsOpen(!isOpen)}>
+          <button
+            className="data-btn"
+            type="button"
+            onClick={() => setIsOpen(!isOpen)}
+          >
             Выходные данные статьи {isOpen ? "▴" : "▾"}
           </button>
 
@@ -79,9 +107,9 @@ function App() {
             <div className="info">
               <p>
                 <b>Выходные данные статьи:</b> Али Хазем Моустафа Елшими.
-                Энергия будущего: горизонты развития альтернативных источников //
-                Интернаука: электронный научный журнал. URL: файл статьи в формате
-                DOCX.
+                Энергия будущего: горизонты развития альтернативных источников
+                // Интернаука: электронный научный журнал. URL: файл статьи в
+                формате DOCX.
               </p>
 
               <p>
@@ -118,26 +146,26 @@ function App() {
             <small>страница</small>
           </div>
 
-          <button>ПОДРОБНЕЕ</button>
+          <button type="button">ПОДРОБНЕЕ</button>
         </section>
 
         <section className="cards">
           <div className="card card-blue">
             <h3>Публикации ВАК</h3>
             <p>Публикация в журналах ВАК от 3 дней</p>
-            <button>Узнать подробнее</button>
+            <button type="button">Узнать подробнее</button>
           </div>
 
           <div className="card card-yellow">
             <h3>Публикации РИНЦ</h3>
             <p>Публикация в журналах РИНЦ от 3 дней</p>
-            <button>Узнать подробнее</button>
+            <button type="button">Узнать подробнее</button>
           </div>
 
           <div className="card card-green">
             <h3>Публикации ЕГПНИ</h3>
             <p>Публикация в журналах ЕГПНИ от 3 дней</p>
-            <button>Узнать подробнее</button>
+            <button type="button">Узнать подробнее</button>
           </div>
         </section>
       </main>
